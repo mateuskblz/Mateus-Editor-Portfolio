@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Portfólio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+<!-- ═══════════════════════
+     LOGIN SCREEN
+═══════════════════════ -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">⚙ ADMIN</div>
+    <div class="login-sub">Área restrita — somente o administrador pode acessar.</div>
+    <div class="login-err" id="login-err">Senha incorreta. Tente novamente.</div>
+    <div class="field-group">
+      <label>Senha de acesso</label>
+      <input type="password" id="login-pw" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <div style="display:flex;gap:0.8rem;align-items:center;margin-top:0.5rem">
+      <button class="btn-accent" style="flex:1" onclick="doLogin()">Entrar</button>
+      <a href="index.html" class="btn-outline">← Site</a>
+    </div>
+    <p style="font-size:0.72rem;color:var(--muted);margin-top:1.5rem;line-height:1.6">
+      Senha padrão: <code style="color:var(--accent)">admin123</code><br>
+      Altere em <strong>Configurações → Segurança</strong> após o primeiro login.
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════
+     ADMIN LAYOUT
+═══════════════════════ -->
+<div class="admin-layout" id="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <span>⚙ ADMIN</span>
+      <a href="index.html" target="_blank" class="btn-sm" style="font-size:0.7rem">Ver site ↗</a>
+    </div>
+
+    <div class="sidebar-section-title">Conteúdo</div>
+    <button class="sidebar-link active" onclick="showPanel('hero')">🏠 Hero / Início</button>
+    <button class="sidebar-link" onclick="showPanel('sobre')">👤 Sobre mim</button>
+    <button class="sidebar-link" onclick="showPanel('skills')">🛠 Skills</button>
+    <button class="sidebar-link" onclick="showPanel('projects')">🎬 Projetos</button>
+    <button class="sidebar-link" onclick="showPanel('contato')">✉ Contato</button>
+
+    <div class="sidebar-section-title">Site</div>
+    <button class="sidebar-link" onclick="showPanel('meta')">🔧 Configurações gerais</button>
+    <button class="sidebar-link" onclick="showPanel('security')">🔒 Segurança</button>
+
+    <div class="sidebar-bottom">
+      <div style="font-size:0.72rem;color:var(--muted)">Logado como admin</div>
+      <button class="sidebar-link" onclick="doLogout()">↩ Sair</button>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="admin-content">
+
+    <!-- ── SAVE BAR ── -->
+    <div class="save-bar">
+      <div>
+        <div style="font-family:var(--font-title);font-weight:700;font-size:0.95rem">Painel de Edição</div>
+        <div class="save-bar-text">Edite as seções e clique em <strong>Salvar</strong> para publicar.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <span class="save-status" id="save-status"></span>
+        <button class="btn-accent" onclick="saveAll()">💾 Salvar tudo</button>
+      </div>
+    </div>
+
+    <!-- ══════════ PANEL: HERO ══════════ -->
+    <div class="admin-panel active" id="panel-hero">
+      <div class="admin-panel-title">Hero / Início</div>
+      <div class="admin-panel-sub">Primeira seção que o visitante vê. Faz a primeira impressão.</div>
+
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label>Tag de destaque (pequena pílula)</label>
+          <input type="text" id="a-hero-tag">
+        </div>
+        <div class="field-group">
+          <label>Linha 1 do título</label>
+          <input type="text" id="a-hero-line1">
+        </div>
+        <div class="field-group col-full">
+          <label>Linha 2 do título (destaque amarelo)</label>
+          <input type="text" id="a-hero-line2">
+        </div>
+        <div class="field-group col-full">
+          <label>Parágrafo "sobre mim" no hero (5–6 linhas)</label>
+          <textarea id="a-hero-bio" rows="6"></textarea>
+        </div>
+      </div>
+
+      <div style="font-family:var(--font-title);font-weight:600;font-size:0.9rem;margin:1.2rem 0 0.8rem">Estatísticas</div>
+      <div class="form-grid-3">
+        <div class="field-group">
+          <label>Stat 1 — Projetos</label>
+          <input type="text" id="a-stat-projetos" placeholder="+50">
+        </div>
+        <div class="field-group">
+          <label>Stat 2 — Anos</label>
+          <input type="text" id="a-stat-anos" placeholder="3+">
+        </div>
+        <div class="field-group">
+          <label>Stat 3 — Prazo</label>
+          <input type="text" id="a-stat-prazo" placeholder="100%">
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ PANEL: SOBRE ══════════ -->
+    <div class="admin-panel" id="panel-sobre">
+      <div class="admin-panel-title">Sobre mim</div>
+      <div class="admin-panel-sub">Seção de apresentação aprofundada.</div>
+
+      <div class="field-group">
+        <label>Título da seção</label>
+        <input type="text" id="a-sobre-title">
+      </div>
+      <div class="field-group">
+        <label>Texto</label>
+        <textarea id="a-sobre-text" rows="5"></textarea>
+      </div>
+    </div>
+
+    <!-- ══════════ PANEL: SKILLS ══════════ -->
+    <div class="admin-panel" id="panel-skills">
+      <div class="admin-panel-title">Habilidades & Skills</div>
+      <div class="admin-panel-sub">Adicione, edite ou remova cards de habilidades.</div>
+
+      <div class="skill-editor-list" id="skill-editor-list"></div>
+      <button class="btn-sm" onclick="addSkill()">+ Adicionar skill</button>
+    </div>
+
+    <!-- ══════════ PANEL: PROJECTS ══════════ -->
+    <div class="admin-panel" id="panel-projects">
+      <div class="admin-panel-title">Projetos do Portfólio</div>
+      <div class="admin-panel-sub">Gerencie seus trabalhos. Apenas você pode adicionar ou remover.</div>
+
+      <div class="proj-list" id="proj-list"></div>
+      <button class="btn-sm" onclick="addProject()">+ Novo projeto</button>
+    </div>
+
+    <!-- ══════════ PANEL: CONTATO ══════════ -->
+    <div class="admin-panel" id="panel-contato">
+      <div class="admin-panel-title">Contato & Redes Sociais</div>
+      <div class="admin-panel-sub">Atualize seus dados de contato.</div>
+
+      <div class="form-grid-2">
+        <div class="field-group col-full">
+          <label>Título da seção de contato</label>
+          <input type="text" id="a-contato-title">
+        </div>
+        <div class="field-group col-full">
+          <label>Descrição</label>
+          <textarea id="a-contato-desc" rows="2"></textarea>
+        </div>
+        <div class="field-group col-full">
+          <label>E-mail de contato</label>
+          <input type="email" id="a-contato-email" placeholder="seuemail@email.com">
+        </div>
+      </div>
+
+      <div style="font-family:var(--font-title);font-weight:600;font-size:0.9rem;margin:1.2rem 0 0.8rem">Redes Sociais</div>
+      <div class="social-editor" id="social-editor"></div>
+    </div>
+
+    <!-- ══════════ PANEL: META ══════════ -->
+    <div class="admin-panel" id="panel-meta">
+      <div class="admin-panel-title">Configurações Gerais</div>
+      <div class="admin-panel-sub">Título da aba do navegador, nome no nav e rodapé.</div>
+
+      <div class="field-group">
+        <label>Título da página (aba do navegador)</label>
+        <input type="text" id="a-meta-title" placeholder="Portfólio | Editor de Vídeo">
+      </div>
+      <div class="field-group">
+        <label>Nome / logo no canto do menu</label>
+        <input type="text" id="a-meta-nav" placeholder="SEU NOME">
+      </div>
+      <div class="field-group">
+        <label>Texto do rodapé</label>
+        <input type="text" id="a-meta-footer" placeholder="© 2025 · Portfólio ...">
+      </div>
+    </div>
+
+    <!-- ══════════ PANEL: SECURITY ══════════ -->
+    <div class="admin-panel" id="panel-security">
+      <div class="admin-panel-title">Segurança</div>
+      <div class="admin-panel-sub">Altere a senha de acesso ao painel admin.</div>
+
+      <div style="max-width:400px">
+        <div class="field-group">
+          <label>Senha atual</label>
+          <input type="password" id="sec-current" placeholder="••••••••">
+        </div>
+        <div class="field-group">
+          <label>Nova senha</label>
+          <input type="password" id="sec-new" placeholder="mínimo 6 caracteres">
+        </div>
+        <div class="field-group">
+          <label>Confirmar nova senha</label>
+          <input type="password" id="sec-confirm" placeholder="repita a nova senha">
+        </div>
+        <div id="sec-msg" style="font-size:0.82rem;margin-bottom:1rem;display:none"></div>
+        <button class="btn-accent" onclick="changePassword()">Alterar senha</button>
+      </div>
+
+      <div class="danger-zone">
+        <h3>⚠ Zona de risco</h3>
+        <p>Isso apaga todos os dados salvos e restaura o portfólio para os valores padrão. Esta ação não pode ser desfeita.</p>
+        <button class="btn-danger" onclick="resetData()">Restaurar padrão</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+// ════════════════════════════════
+//  AUTH
+// ════════════════════════════════
+const PW_KEY  = 'portfolio_admin_pw';
+const SESSION = 'portfolio_admin_session';
+
+function getStoredPw() {
+  return localStorage.getItem(PW_KEY) || 'admin123';
+}
+
+function doLogin() {
+  const pw = document.getElementById('login-pw').value;
+  if (pw === getStoredPw()) {
+    sessionStorage.setItem(SESSION, '1');
+    document.getElementById('login-screen').style.display  = 'none';
+    document.getElementById('admin-layout').classList.add('active');
+    loadAll();
+  } else {
+    document.getElementById('login-err').classList.add('show');
+    document.getElementById('login-pw').value = '';
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem(SESSION);
+  location.reload();
+}
+
+document.getElementById('login-pw').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+// Auto-login se sessão ativa
+if (sessionStorage.getItem(SESSION) === '1') {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-layout').classList.add('active');
+}
+
+function changePassword() {
+  const cur  = document.getElementById('sec-current').value;
+  const nw   = document.getElementById('sec-new').value;
+  const conf = document.getElementById('sec-confirm').value;
+  const msg  = document.getElementById('sec-msg');
+  msg.style.display = 'block';
+
+  if (cur !== getStoredPw()) { msg.style.color = '#ff6b4e'; msg.textContent = '❌ Senha atual incorreta.'; return; }
+  if (nw.length < 6)          { msg.style.color = '#ff6b4e'; msg.textContent = '❌ Nova senha deve ter ao menos 6 caracteres.'; return; }
+  if (nw !== conf)            { msg.style.color = '#ff6b4e'; msg.textContent = '❌ Senhas não coincidem.'; return; }
+
+  localStorage.setItem(PW_KEY, nw);
+  ['sec-current','sec-new','sec-confirm'].forEach(id => document.getElementById(id).value = '');
+  msg.style.color = 'var(--accent)';
+  msg.textContent = '✓ Senha alterada com sucesso!';
+  toast('Senha alterada!');
+}
+
+function resetData() {
+  if (!confirm('Tem certeza? Todos os dados editados serão perdidos.')) return;
+  localStorage.removeItem('portfolio_data');
+  toast('Dados restaurados!');
+  setTimeout(() => location.reload(), 1000);
+}
+
+// ════════════════════════════════
+//  DATA
+// ════════════════════════════════
+function getData() {
+  const raw = localStorage.getItem('portfolio_data');
+  return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveData(d) {
+  localStorage.setItem('portfolio_data', JSON.stringify(d));
+}
+
+// ════════════════════════════════
+//  PANELS
+// ════════════════════════════════
+function showPanel(name) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ════════════════════════════════
+//  LOAD ALL FIELDS
+// ════════════════════════════════
+function loadAll() {
+  const d = getData();
+
+  // Meta
+  set('a-meta-title',  d.meta.pageTitle);
+  set('a-meta-nav',    d.meta.nomeNav);
+  set('a-meta-footer', d.meta.footerText);
+
+  // Hero
+  set('a-hero-tag',        d.hero.tag);
+  set('a-hero-line1',      d.hero.line1);
+  set('a-hero-line2',      d.hero.line2);
+  set('a-hero-bio',        d.hero.bio);
+  set('a-stat-projetos',   d.hero.statProjetos);
+  set('a-stat-anos',       d.hero.statAnos);
+  set('a-stat-prazo',      d.hero.statPrazo);
+
+  // Sobre
+  set('a-sobre-title', d.sobre.title);
+  set('a-sobre-text',  d.sobre.text);
+
+  // Contato
+  set('a-contato-title', d.contato.title);
+  set('a-contato-desc',  d.contato.desc);
+  set('a-contato-email', d.contato.email);
+
+  renderSkills(d.skills);
+  renderProjects(d.projects);
+  renderSocials(d.contato.socials);
+}
+
+function set(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.value = val || '';
+}
+
+// ════════════════════════════════
+//  SKILLS
+// ════════════════════════════════
+let skillsState = [];
+
+function renderSkills(skills) {
+  skillsState = JSON.parse(JSON.stringify(skills));
+  const list = document.getElementById('skill-editor-list');
+  list.innerHTML = skillsState.map((s, i) => `
+    <div class="skill-editor-item" id="skill-item-${i}">
+      <div class="skill-editor-row">
+        <div class="field-group">
+          <label>Ícone</label>
+          <input type="text" value="${s.icon}" oninput="skillsState[${i}].icon=this.value" placeholder="🎬">
+        </div>
+        <div class="field-group">
+          <label>Nome</label>
+          <input type="text" value="${s.name}" oninput="skillsState[${i}].name=this.value">
+        </div>
+        <div class="field-group">
+          <label>Descrição</label>
+          <input type="text" value="${s.desc}" oninput="skillsState[${i}].desc=this.value">
+        </div>
+      </div>
+      <div class="item-actions">
+        <button class="btn-sm danger" onclick="removeSkill(${i})">✕ Remover</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addSkill() {
+  skillsState.push({ icon: '🎬', name: 'Nova skill', desc: 'Descrição da habilidade.' });
+  renderSkills(skillsState);
+}
+
+function removeSkill(i) {
+  skillsState.splice(i, 1);
+  renderSkills(skillsState);
+}
+
+// ════════════════════════════════
+//  PROJECTS
+// ════════════════════════════════
+let projState = [];
+
+function renderProjects(projects) {
+  projState = JSON.parse(JSON.stringify(projects));
+  const list = document.getElementById('proj-list');
+  list.innerHTML = projState.map((p, i) => `
+    <div class="proj-item" id="proj-item-${i}">
+      <div class="proj-item-header">
+        <div style="display:flex;align-items:center;gap:0.6rem">
+          <span class="proj-num">${i+1}</span>
+          <span class="proj-item-title">${p.title || 'Sem título'}</span>
+        </div>
+        <button class="btn-sm danger" onclick="removeProject(${i})">✕ Remover</button>
+      </div>
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label>Título</label>
+          <input type="text" value="${p.title}" oninput="projUpdate(${i},'title',this.value)">
+        </div>
+        <div class="field-group">
+          <label>Categoria</label>
+          <input type="text" value="${p.category}" placeholder="Comercial, Reel..." oninput="projUpdate(${i},'category',this.value)">
+        </div>
+        <div class="field-group col-full">
+          <label>Descrição curta</label>
+          <textarea rows="2" oninput="projUpdate(${i},'desc',this.value)">${p.desc}</textarea>
+        </div>
+        <div class="field-group col-full">
+          <label>Link do vídeo / projeto externo</label>
+          <input type="url" value="${p.link}" placeholder="https://youtube.com/..." oninput="projUpdate(${i},'link',this.value)">
+        </div>
+        <div class="field-group col-full">
+          <label>URL da imagem de capa (thumb)</label>
+          <input type="url" value="${p.thumb}" placeholder="https://...imagem.jpg" oninput="projUpdate(${i},'thumb',this.value)">
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function projUpdate(i, key, val) {
+  projState[i][key] = val;
+  // atualiza o título no header inline
+  const header = document.querySelector(`#proj-item-${i} .proj-item-title`);
+  if (header && key === 'title') header.textContent = val || 'Sem título';
+}
+
+function addProject() {
+  const id = Date.now();
+  projState.push({ id, title: 'Novo projeto', category: '', desc: '', link: '', thumb: '' });
+  renderProjects(projState);
+  // scroll para o novo
+  setTimeout(() => {
+    const last = document.querySelector(`#proj-list .proj-item:last-child`);
+    if (last) last.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function removeProject(i) {
+  if (!confirm('Remover este projeto do portfólio?')) return;
+  projState.splice(i, 1);
+  renderProjects(projState);
+}
+
+// ════════════════════════════════
+//  SOCIALS
+// ════════════════════════════════
+let socialsState = [];
+
+function renderSocials(socials) {
+  socialsState = JSON.parse(JSON.stringify(socials));
+  const editor = document.getElementById('social-editor');
+  editor.innerHTML = socialsState.map((s, i) => `
+    <div class="social-item">
+      <div class="social-item-label">${s.label}</div>
+      <div class="field-group" style="margin:0">
+        <input type="url" value="${s.url}" placeholder="https://..." oninput="socialsState[${i}].url=this.value">
+      </div>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════
+//  SAVE ALL
+// ════════════════════════════════
+function saveAll() {
+  const d = getData();
+
+  d.meta.pageTitle  = val('a-meta-title');
+  d.meta.nomeNav    = val('a-meta-nav');
+  d.meta.footerText = val('a-meta-footer');
+
+  d.hero.tag          = val('a-hero-tag');
+  d.hero.line1        = val('a-hero-line1');
+  d.hero.line2        = val('a-hero-line2');
+  d.hero.bio          = val('a-hero-bio');
+  d.hero.statProjetos = val('a-stat-projetos');
+  d.hero.statAnos     = val('a-stat-anos');
+  d.hero.statPrazo    = val('a-stat-prazo');
+
+  d.sobre.title = val('a-sobre-title');
+  d.sobre.text  = val('a-sobre-text');
+
+  d.contato.title  = val('a-contato-title');
+  d.contato.desc   = val('a-contato-desc');
+  d.contato.email  = val('a-contato-email');
+  d.contato.socials = socialsState;
+
+  d.skills   = skillsState;
+  d.projects = projState;
+
+  saveData(d);
+  toast('✓ Salvo com sucesso!');
+
+  const status = document.getElementById('save-status');
+  const now = new Date();
+  status.textContent = `Último save: ${now.toLocaleTimeString('pt-BR')}`;
+}
+
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+// ════════════════════════════════
+//  TOAST
+// ════════════════════════════════
+function toast(msg, dur = 2200) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ════════════════════════════════
+//  INIT
+// ════════════════════════════════
+if (sessionStorage.getItem(SESSION) === '1') loadAll();
+
+// Ctrl+S para salvar
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    e.preventDefault();
+    if (sessionStorage.getItem(SESSION) === '1') saveAll();
+  }
+});
+</script>
+</body>
+</html>

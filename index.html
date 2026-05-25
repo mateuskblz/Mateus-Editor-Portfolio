@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Portfólio | Editor de Vídeo</title>
+<meta name="description" id="page-desc" content="Editor de vídeo profissional">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#topo" id="nav-logo-text">EDITOR</a>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#skills">Skills</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <a href="admin.html" class="nav-admin-link" title="Área restrita">⚙</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="hero-noise"></div>
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+  <div class="hero-content">
+    <div class="hero-tag" id="hero-tag">✦ Editor de Vídeo Profissional</div>
+    <h1 class="hero-h1">
+      <span id="hero-line1">Histórias que</span><br>
+      <em id="hero-line2">Prendem o Olhar.</em>
+    </h1>
+    <p class="hero-bio" id="hero-bio">
+      Sou editor de vídeo com foco em conteúdo que converte, engaja e impressiona. Trabalho com marcas, criadores e agências para transformar imagens brutas em narrativas visuais que ficam na memória. Cada projeto é tratado com atenção cirúrgica aos detalhes — do corte ao color grade, da trilha sonora ao ritmo das cenas. Minha versatilidade me permite transitar entre Reels, curtas, comerciais e documentários, entregando sempre dentro do prazo e superando o briefing. Contratar meu trabalho é garantir edições que falam por si — sem precisar explicar.
+    </p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-accent">Ver portfólio ↓</a>
+      <a href="#contato" class="btn-outline">Entrar em contato</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-n" id="stat-projetos">+50</span>
+        <span class="stat-l">Projetos entregues</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-n" id="stat-anos">3+</span>
+        <span class="stat-l">Anos de experiência</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-n" id="stat-prazo">100%</span>
+        <span class="stat-l">Prazo cumprido</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-reel-frame">
+    <div class="reel-inner">
+      <span class="reel-icon">▶</span>
+      <span class="reel-label">Showreel</span>
+    </div>
+    <div class="reel-rings">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE / SKILLS -->
+<section class="section" id="sobre">
+  <div class="section-inner">
+    <div class="section-label">Sobre mim</div>
+    <h2 class="section-title" id="sobre-title">Criatividade com propósito</h2>
+    <p class="section-text" id="sobre-text">
+      Cada frame conta uma história. Meu trabalho une técnica e sensibilidade artística para criar vídeos que comunicam com clareza e emoção. Seja para marcas que querem crescer ou criadores que querem se destacar, entrego qualidade que faz diferença.
+    </p>
+  </div>
+</section>
+
+<section class="section bg-alt" id="skills">
+  <div class="section-inner">
+    <div class="section-label">O que eu faço</div>
+    <h2 class="section-title">Habilidades & Ferramentas</h2>
+    <div class="skills-grid" id="skills-grid">
+      <!-- preenchido pelo JS -->
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+  <div class="section-inner wide">
+    <div class="section-label">Trabalhos selecionados</div>
+    <h2 class="section-title">Portfólio</h2>
+    <div class="portfolio-grid" id="portfolio-grid">
+      <!-- preenchido pelo JS -->
+    </div>
+    <div id="portfolio-empty" class="empty-msg" style="display:none">
+      Em breve novos projetos aqui.
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact-section" id="contato">
+  <div class="contact-bg-text">CONTATO</div>
+  <div class="section-inner" style="position:relative;z-index:2;text-align:center">
+    <div class="section-label">Vamos trabalhar juntos</div>
+    <h2 class="section-title" id="contato-title">Pronto para transformar<br>seu conteúdo?</h2>
+    <p class="contact-desc" id="contato-desc">Me manda uma mensagem e vamos conversar sobre o seu projeto.</p>
+    <a class="btn-accent big" id="contato-email-btn" href="mailto:seuemail@email.com">✉ seuemail@email.com</a>
+    <div class="social-row" id="social-row">
+      <!-- preenchido pelo JS -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span id="footer-copy">© 2025 · Portfólio Editor de Vídeo</span>
+</footer>
+
+<script src="data.js"></script>
+<script>
+// ── Carregar dados e renderizar ──
+function getData() {
+  const raw = localStorage.getItem('portfolio_data');
+  if (raw) return JSON.parse(raw);
+  return DEFAULT_DATA;
+}
+
+function render() {
+  const d = getData();
+
+  // Meta / nav
+  document.title = d.meta.pageTitle || 'Portfólio';
+  document.getElementById('nav-logo-text').textContent = d.meta.nomeNav || 'EDITOR';
+
+  // Hero
+  document.getElementById('hero-tag').textContent   = d.hero.tag || '';
+  document.getElementById('hero-line1').textContent  = d.hero.line1 || '';
+  document.getElementById('hero-line2').textContent  = d.hero.line2 || '';
+  document.getElementById('hero-bio').textContent    = d.hero.bio || '';
+  document.getElementById('stat-projetos').textContent = d.hero.statProjetos || '';
+  document.getElementById('stat-anos').textContent     = d.hero.statAnos || '';
+  document.getElementById('stat-prazo').textContent    = d.hero.statPrazo || '';
+
+  // Sobre
+  document.getElementById('sobre-title').textContent = d.sobre.title || '';
+  document.getElementById('sobre-text').textContent  = d.sobre.text  || '';
+
+  // Skills
+  const sg = document.getElementById('skills-grid');
+  sg.innerHTML = (d.skills || []).map(s => `
+    <div class="skill-card">
+      <div class="skill-icon">${s.icon}</div>
+      <div class="skill-name">${s.name}</div>
+      <div class="skill-desc">${s.desc}</div>
+    </div>
+  `).join('');
+
+  // Portfolio
+  const pg   = document.getElementById('portfolio-grid');
+  const empty = document.getElementById('portfolio-empty');
+  const projects = d.projects || [];
+  if (projects.length === 0) {
+    pg.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    pg.innerHTML = projects.map(p => {
+      const thumbBg = p.thumb
+        ? `background-image:url('${p.thumb}');background-size:cover;background-position:center`
+        : '';
+      return `
+        <div class="p-card">
+          <div class="p-thumb" style="${thumbBg}">
+            ${!p.thumb ? '<div class="p-thumb-placeholder">🎬</div>' : ''}
+            ${p.link ? `<a class="p-play" href="${p.link}" target="_blank" rel="noopener">▶</a>` : ''}
+          </div>
+          <div class="p-body">
+            <div class="p-cat">${p.category || 'Projeto'}</div>
+            <div class="p-title">${p.title}</div>
+            ${p.desc ? `<div class="p-desc">${p.desc}</div>` : ''}
+            ${p.link ? `<a class="p-link" href="${p.link}" target="_blank" rel="noopener">Ver projeto →</a>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Contato
+  const email = d.contato.email || '';
+  document.getElementById('contato-title').innerHTML = d.contato.title || '';
+  document.getElementById('contato-desc').textContent = d.contato.desc || '';
+  const eb = document.getElementById('contato-email-btn');
+  eb.textContent = '✉ ' + email;
+  eb.href = 'mailto:' + email;
+
+  // Redes sociais
+  const sr = document.getElementById('social-row');
+  sr.innerHTML = (d.contato.socials || []).filter(s => s.url).map(s =>
+    `<a class="social-pill" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`
+  ).join('');
+
+  // Footer
+  document.getElementById('footer-copy').textContent = d.meta.footerText || '';
+}
+
+// Scroll suave
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// Fade-in por intersection
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.section, .p-card, .skill-card').forEach(el => {
+  el.classList.add('fade-el');
+  io.observe(el);
+});
+
+render();
+</script>
+</body>
+</html>
